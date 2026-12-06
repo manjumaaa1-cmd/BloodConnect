@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood | BloodConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .request-container {
+            max-width: 650px;
+            margin: 25px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-top: 5px solid #c1121f;
+        }
+
+        .request-container h1 {
+            text-align: center;
+            color: #c1121f;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #c1121f;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #c1121f;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #920d18;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #253858;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #c1121f;
+        }
+
+        @media (max-width: 600px) {
+            .request-container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="request-container">
+
+    <h1>🩸 Request Blood</h1>
+
+    <p class="subtitle">
+        Submit your blood request details
+    </p>
+
+    <form action="{{ url_for('request_blood') }}" method="POST">
+
+        <div class="form-group">
+            <label for="patient_name">Patient Name *</label>
+            <input
+                type="text"
+                id="patient_name"
+                name="patient_name"
+                placeholder="Enter patient name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="blood_group">Required Blood Group *</label>
+            <select id="blood_group" name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="units">Required Units *</label>
+            <input
+                type="number"
+                id="units"
+                name="units"
+                min="1"
+                max="10"
+                placeholder="Enter required units"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="city">City *</label>
+            <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="Enter city"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="hospital_name">Hospital Name *</label>
+            <input
+                type="text"
+                id="hospital_name"
+                name="hospital_name"
+                placeholder="Enter hospital name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="contact_number">Contact Number *</label>
+            <input
+                type="tel"
+                id="contact_number"
+                name="contact_number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                placeholder="Enter 10 digit contact number"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="additional_details">
+                Additional Details
+            </label>
+            <textarea
+                id="additional_details"
+                name="additional_details"
+                placeholder="Enter additional information">
+            </textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Blood Request
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
+
