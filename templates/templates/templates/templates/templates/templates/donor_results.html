@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Results - BloodConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #333;
+        }
+
+        header {
+            background: #b51224;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        h2 {
+            color: #b51224;
+            text-align: center;
+        }
+
+        .info {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .donor-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .donor-card h3 {
+            color: #b51224;
+            margin-top: 0;
+        }
+
+        .blood {
+            display: inline-block;
+            background: #ffe3e6;
+            color: #b51224;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #b51224;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>♥ BloodConnect</h1>
+    <p>Potential Blood Donors</p>
+</header>
+
+<div class="container">
+
+    <h2>Donor Search Results</h2>
+
+    <p class="info">
+        Blood Group: <b>{{ blood_group }}</b>
+        |
+        City: <b>{{ city }}</b>
+    </p>
+
+    {% if donors %}
+
+        <p><b>{{ donors|length }}</b> matching donor(s) found.</p>
+
+        {% for donor in donors %}
+
+            <div class="donor-card">
+
+                <h3>{{ donor.name }}</h3>
+
+                <p>
+                    <span class="blood">
+                        {{ donor.blood_group }}
+                    </span>
+                </p>
+
+                <p><b>City:</b> {{ donor.city }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Matching Donors Found</h3>
+            <p>Try another city or blood group.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/find-donors" class="back">
+        ← Search Again
+    </a>
+
+    <a href="/" class="back">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
