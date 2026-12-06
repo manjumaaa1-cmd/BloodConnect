@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notifications - BloodConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fff5f6;
+            color: #333;
+        }
+
+        header {
+            background: #b51224;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #b51224;
+        }
+
+        .notification-card h3 {
+            color: #b51224;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0c2;
+            color: #805b00;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .accepted {
+            background: #e0f7e9;
+            color: #16743a;
+        }
+
+        .declined {
+            background: #ffe2e2;
+            color: #b51224;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-buttons form {
+            margin: 0;
+        }
+
+        .action-buttons button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .accept-btn {
+            background: #168542;
+        }
+
+        .decline-btn {
+            background: #b51224;
+        }
+
+        .accept-btn:hover {
+            background: #106b34;
+        }
+
+        .decline-btn:hover {
+            background: #8f0e1c;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #b51224;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 500px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>♥ BloodConnect</h1>
+    <p>My Notifications</p>
+</header>
+
+<div class="container">
+
+    <h2>Donor Notifications</h2>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+        <div class="notification-card">
+
+            <h3>🩸 Blood Request Alert</h3>
+
+            <p>{{ notification.message }}</p>
+
+            <p>
+                <strong>Status:</strong>
+
+                <span class="status
+                    {% if notification.status == 'Accepted' %}accepted
+                    {% elif notification.status == 'Declined' %}declined
+                    {% endif %}">
+                    {{ notification.status }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Received:</strong>
+                {{ notification.created_at }}
+            </p>
+
+            {% if notification.status == 'Pending' %}
+
+            <div class="action-buttons">
+
+                <form action="{{ url_for('respond_notification', notification_id=notification.notification_id) }}"
+                      method="POST">
+
+                    <input type="hidden" name="response" value="Accepted">
+
+                    <button type="submit" class="accept-btn">
+                        Accept
+                    </button>
+
+                </form>
+
+                <form action="{{ url_for('respond_notification', notification_id=notification.notification_id) }}"
+                      method="POST">
+
+                    <input type="hidden" name="response" value="Declined">
+
+                    <button type="submit" class="decline-btn">
+                        Decline
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Notifications Yet</h3>
+            <p>Your blood request alerts will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
