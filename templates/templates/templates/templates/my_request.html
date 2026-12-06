@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | BloodConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #c62828;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #a51d1d;
+        }
+
+        .details, .responses {
+            background: #fff5f5;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .details h3, .responses h3 {
+            color: #c62828;
+        }
+
+        .error {
+            color: #c62828;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #c62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .status {
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>♥ BloodConnect</h1>
+    <h2>Patient Dashboard</h2>
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- REQUEST ID FORM -->
+    {% if not blood_request %}
+
+        <p style="text-align:center;">
+            Enter your Request ID and Contact Number
+            to view your blood request status.
+        </p>
+
+        <form method="POST" action="{{ url_for('my_request') }}">
+
+            <input
+                type="number"
+                name="request_id"
+                placeholder="Enter Request ID"
+                min="1"
+                required
+            >
+
+            <input
+                type="tel"
+                name="contact_number"
+                placeholder="Enter Contact Number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                required
+            >
+
+            <button type="submit">
+                View My Request
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <!-- BLOOD REQUEST DETAILS -->
+        <div class="details">
+
+            <h3>Blood Request Details</h3>
+
+            <p>
+                <strong>Request ID:</strong>
+                {{ blood_request.request_id }}
+            </p>
+
+            <p>
+                <strong>Patient Name:</strong>
+                {{ blood_request.patient_name }}
+            </p>
+
+            <p>
+                <strong>Blood Group:</strong>
+                {{ blood_request.blood_group }}
+            </p>
+
+            <p>
+                <strong>Required Units:</strong>
+                {{ blood_request.units }}
+            </p>
+
+            <p>
+                <strong>City:</strong>
+                {{ blood_request.city }}
+            </p>
+
+            <p>
+                <strong>Hospital:</strong>
+                {{ blood_request.hospital_name }}
+            </p>
+
+            <p>
+                <strong>Request Date:</strong>
+                {{ blood_request.created_at }}
+            </p>
+
+        </div>
+
+        <!-- DONOR RESPONSE SUMMARY -->
+        <div class="responses">
+
+            <h3>Donor Response Summary</h3>
+
+            <p class="status">
+                Accepted: {{ response_counts["Accepted"] }}
+            </p>
+
+            <p class="status">
+                Pending: {{ response_counts["Pending"] }}
+            </p>
+
+            <p class="status">
+                Declined: {{ response_counts["Declined"] }}
+            </p>
+
+            {% if response_counts["Accepted"] > 0 %}
+
+                <p style="color:green;">
+                    Donor response received.
+                    Please confirm availability with the hospital.
+                </p>
+
+            {% elif response_counts["Pending"] > 0 %}
+
+                <p>
+                    Waiting for donor responses.
+                </p>
+
+            {% else %}
+
+                <p>
+                    No matching donor responses yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- CHECK ANOTHER REQUEST -->
+        <form method="GET" action="{{ url_for('my_request') }}">
+            <button type="submit">
+                Check Another Request
+            </button>
+        </form>
+
+    {% endif %}
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
