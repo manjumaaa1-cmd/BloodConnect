@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Profile | BloodConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff0f2, #ffffff);
+            color: #292929;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            color: #bd001e;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 18px rgba(150, 0, 20, 0.08);
+        }
+
+        header h2 {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        header h2 span {
+            color: #333333;
+        }
+
+        header .header-label {
+            color: #bd001e;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 18px;
+            border-top: 6px solid #d00024;
+            box-shadow: 0 12px 35px rgba(150, 0, 20, 0.12);
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe5e8;
+            border-radius: 50%;
+            font-size: 38px;
+        }
+
+        .profile-card h1 {
+            text-align: center;
+            color: #bd001e;
+            font-size: 29px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        /* DONOR ID */
+
+        .donor-id {
+            background: #fff0f2;
+            color: #bd001e;
+            padding: 16px;
+            border: 1px solid #ffd5dc;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* DETAILS */
+
+        .detail {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f2dfe2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail span:first-child {
+            color: #bd001e;
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        .detail span:last-child {
+            color: #444444;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .detail:last-of-type {
+            border-bottom: none;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .buttons a {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: white;
+            background: #d00024;
+            font-weight: bold;
+            transition: 0.3s;
+            min-width: 150px;
+        }
+
+        .buttons a:hover {
+            background: #a9001d;
+            transform: translateY(-3px);
+        }
+
+        .buttons a.logout {
+            background: #333333;
+        }
+
+        .buttons a.logout:hover {
+            background: #111111;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #777777;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            header h2 {
+                font-size: 22px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .profile-card {
+                padding: 23px 18px;
+            }
+
+            .profile-card h1 {
+                font-size: 23px;
+            }
+
+            .detail {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 7px;
+            }
+
+            .detail span:first-child {
+                min-width: auto;
+            }
+
+            .detail span:last-child {
+                text-align: left;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h2>🩸 Blood<span>Connect</span></h2>
+        <span class="header-label">Donor Profile</span>
+    </header>
+
+    <!-- PROFILE CONTAINER -->
+
+    <div class="container">
+
+        <div class="profile-card">
+
+            <div class="profile-icon">🩸</div>
+
+            <h1>Welcome, {{ donor.name }}!</h1>
+
+            <p class="subtitle">
+                Your Donor Information
+            </p>
+
+            <!-- DONOR ID -->
+
+            <div class="donor-id">
+                Donor ID: {{ donor.donor_id }}
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+
+            <div class="detail">
+                <span>Full Name</span>
+                <span>{{ donor.name }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Age</span>
+                <span>{{ donor.age }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Gender</span>
+                <span>{{ donor.gender }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Blood Group</span>
+                <span>{{ donor.blood_group }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Phone</span>
+                <span>{{ donor.phone }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Email</span>
+                <span>{{ donor.email or 'Not provided' }}</span>
+            </div>
+
+            <div class="detail">
+                <span>City</span>
+                <span>{{ donor.city }}</span>
+            </div>
+
+            <div class="detail">
+                <span>Address</span>
+                <span>{{ donor.address }}</span>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="buttons">
+
+                <a href="{{ url_for('notifications') }}">
+                    My Notifications
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="logout">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 BloodConnect | Every Drop Counts ❤️
+    </footer>
+
+</body>
+</html>
