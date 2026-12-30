@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Results - BloodConnect</title>
+</head>
+<body>
+    <h1>♥ BloodConnect</h1>
+    <h2>Donor Search Results</h2>
+
+    <p>Blood Group: {{ blood_group }}</p>
+    <p>City: {{ city }}</p>
+
+    {% if donors %}
+        <h3>{{ donors|length }} Donor(s) Found</h3>
+
+        {% for donor in donors %}
+            <div>
+                <h3>{{ donor.name }}</h3>
+                <p>Blood Group: {{ donor.blood_group }}</p>
+                <p>City: {{ donor.city }}</p>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <h3>No Matching Donors Found</h3>
+    {% endif %}
+
+    <a href="/find-donors">Search Again</a>
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>
