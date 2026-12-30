@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BloodConnect | Donate • Share • Save Lives</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">♥</span>
+        Blood<span>Connect</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="/register">Become a Donor</a>
+        <a href="/my-request">Patient Dashboard</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="/request-blood" class="nav-btn">
+        Request Blood
+    </a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tagline">❤️ EVERY DROP COUNTS</p>
+
+        <h1>
+            Donate Blood.<br>
+            <span>Save Lives.</span>
+        </h1>
+
+        <p class="hero-description">
+            A single donation can make a big difference.
+            Connect with blood donors and help someone
+            in their time of need.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/register" class="primary-btn">
+                Become a Donor
+            </a>
+
+            <a href="/request-blood" class="secondary-btn">
+                Request Blood
+            </a>
+
+        </div>
+
+        <div class="trust-text">
+            <span>✓</span> Connect donors with people in need
+        </div>
+
+    </div>
+
+
+    <!-- HEART + ECG + BLOOD DROP -->
+    <div class="hero-art">
+
+        <div class="circle-bg"></div>
+
+        <div class="heart">♥</div>
+
+        <svg class="ecg" viewBox="0 0 500 160"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <polyline
+                points="0,85 80,85 115,85 145,45 175,125
+                205,15 235,85 290,85 320,85 345,55
+                370,85 500,85"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+        </svg>
+
+        <div class="blood-drop">
+            <div class="drop-shine"></div>
+        </div>
+
+        <div class="floating-heart">♥</div>
+        <div class="floating-plus">+</div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS SECTION -->
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total_donors }}</h2>
+        <p>Registered Donors</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_requests }}</h2>
+        <p>Blood Requests</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>08</h2>
+        <p>Blood Groups</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_accepted }}</h2>
+        <p>Accepted Responses</p>
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about section" id="about">
+
+    <div class="section-heading">
+
+        <p>ABOUT BLOODCONNECT</p>
+
+        <h2>
+            Connecting Hearts, <span>Saving Lives</span>
+        </h2>
+
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-icon">❤️</div>
+
+        <div>
+
+            <h3>Every Donor Is A Hero</h3>
+
+            <p>
+                BloodConnect is an online blood donor management
+                platform designed to connect blood donors with
+                patients who need blood.
+
+                Our platform helps users search for available
+                donors based on blood group and location.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services section" id="services">
+
+    <div class="section-heading">
+
+        <p>OUR SERVICES</p>
+
+        <h2>How We <span>Help</span></h2>
+
+    </div>
+
+    <div class="service-grid">
+
+        <!-- FIND BLOOD DONORS -->
+        <a href="/find-donors" class="service-card">
+
+            <div class="service-icon">🩸</div>
+
+            <h3>Find Blood Donors</h3>
+
+            <p>
+                Search for donors based on blood group
+                and location.
+            </p>
+
+        </a>
+
+
+        <!-- BECOME A DONOR -->
+        <a href="/register" class="service-card">
+
+            <div class="service-icon">❤️</div>
+
+            <h3>Become a Donor</h3>
+
+            <p>
+                Register as a donor and help people
+                who need blood.
+            </p>
+
+        </a>
+
+
+        <!-- BLOOD REQUESTS -->
+        <a href="/request-blood" class="service-card">
+
+            <div class="service-icon">📋</div>
+
+            <h3>Blood Requests</h3>
+
+            <p>
+                Submit blood requests and connect
+                with potential donors.
+            </p>
+
+        </a>
+
+
+        <!-- NOTIFICATIONS -->
+        <a href="{{ url_for('notifications') }}"
+           class="service-card">
+
+            <div class="service-icon">🔔</div>
+
+            <h3>Notifications</h3>
+
+            <p>
+                Login to view your blood request
+                notifications and check their status.
+            </p>
+
+        </a>
+
+
+        <!-- PATIENT DASHBOARD -->
+        <a href="/my-request" class="service-card">
+
+            <div class="service-icon">📊</div>
+
+            <h3>Patient Dashboard</h3>
+
+            <p>
+                Track your blood request and
+                check donor response status.
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DONOR SECTION -->
+<section class="donor-section" id="donor">
+
+    <div>
+
+        <p class="small-title">BE A LIFE SAVER</p>
+
+        <h2>Become a Blood Donor Today!</h2>
+
+        <p>
+            Your willingness to donate can help connect
+            someone with a potential blood donor.
+        </p>
+
+    </div>
+
+    <a href="/register" class="white-btn">
+        Register as Donor
+    </a>
+
+</section>
+
+
+<!-- REQUEST SECTION -->
+<section class="request-section section" id="request">
+
+    <div class="section-heading">
+
+        <p>NEED BLOOD?</p>
+
+        <h2>Request <span>Blood</span></h2>
+
+    </div>
+
+    <p class="request-description">
+        Submit a blood request to connect with potential
+        donors in your area.
+    </p>
+
+    <a href="/request-blood" class="primary-btn">
+        Make a Blood Request
+    </a>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+
+    <div class="section-heading">
+
+        <p>GET IN TOUCH</p>
+
+        <h2>Contact <span>Us</span></h2>
+
+    </div>
+
+    <div class="contact-card">
+
+        <h3>BloodConnect</h3>
+
+        <p>Donate • Share • Save Lives</p>
+
+        <p>📧 support@bloodconnect.com</p>
+
+        <p>📍 Connecting donors and patients</p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">♥ BloodConnect</div>
+
+    <p>
+        © 2026 BloodConnect. All Rights Reserved.
+    </p>
+
+    <p>Made with ❤️ to save lives.</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Request Successful | BloodConnect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3f7fc;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .success-box {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            border-top: 6px solid #c1121f;
+        }
+
+        .success-icon {
+            font-size: 55px;
+            color: #c1121f;
+        }
+
+        h1 {
+            color: #c1121f;
+            font-size: 27px;
+        }
+
+        .request-id {
+            background: #fff0f0;
+            padding: 18px;
+            border-radius: 10px;
+            color: #c1121f;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 22px 0;
+        }
+
+        .donor-count {
+            color: #176b45;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            margin: 10px 5px 0;
+            background: #c1121f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #920d18;
+        }
+
+        .home-btn {
+            background: #253858;
+        }
+
+        .home-btn:hover {
+            background: #15243c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-box">
+
+        <div class="success-icon">❤️</div>
+
+        <h1>Blood Request Submitted Successfully!</h1>
+
+        <p>Your blood request has been registered.</p>
+
+        <div class="request-id">
+            Your Request ID: {{ request_id }}
+        </div>
+
+        <p class="donor-count">
+            Matching Donors Notified: {{ donor_count }}
+        </p>
+
+        <p>
+            Please save your Request ID and contact number
+            to check your request status.
+        </p>
+
+        <a href="/my-request" class="btn">
+            Check Patient Dashboard
+        </a>
+
+        <a href="/" class="btn home-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>
